@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="TIPSTER AI — scouting esportivo de futebol e basquete.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>TIPSTER AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--panel2:#182940;--line:#263b55;--text:#eef5ff;--muted:#9aadc3;--cyan:#5bd5d0;--green:#56d69a;--yellow:#f2c96b;--red:#ff7487}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#162c43 0,#0b1220 48%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:900px;margin:auto;padding:env(safe-area-inset-top) 14px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 20px}.brand{display:flex;align-items:center;gap:11px}.logo{height:43px;width:43px;border-radius:14px;background:linear-gradient(140deg,#5bd5d0,#2d7cb1);display:grid;place-items:center;color:#071522;font-weight:950;font-size:20px}.brand b{letter-spacing:.1em;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em}.status{border:1px solid #28614f;background:#102b28;color:#75e4ac;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700}
+h1{font-size:25px;line-height:1.2;margin:4px 0 5px}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}.stat,.card{background:linear-gradient(160deg,#14243a,#111c2d);border:1px solid var(--line);border-radius:16px;padding:14px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:3px}.stat small{color:var(--muted);font-size:10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}.tabs button{background:#142238;color:var(--muted);border:1px solid var(--line);border-radius:11px;padding:10px 4px;font-size:12px}.tabs button.active{background:#1d4253;color:#9df4ee;border-color:#347a83}
+.section{display:none}.section.active{display:block}.card{margin-bottom:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:10px;border-radius:20px;padding:5px 8px;background:#26364a;color:#c5d5e8}.tag.good{background:#123b31;color:#7be6b1}.tag.wait{background:#3a321e;color:#f3d487}.muted{color:var(--muted)}.tiny{font-size:11px}.league{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #26374b}.league:last-child{border:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.market{padding:12px;border-radius:12px;background:#192b42;border:1px solid #2b4059}.market b{display:block;font-size:13px}.market small{color:var(--muted);font-size:10px}
+.notice{border-left:3px solid var(--yellow);padding:10px 12px;background:#292719;border-radius:8px;color:#e9dba9;font-size:12px;margin-top:10px}
+.empty{text-align:center;padding:24px 12px;color:var(--muted)}.empty .symbol{font-size:30px;margin-bottom:8px}.empty b{display:block;color:var(--text);margin-bottom:4px}
+label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}input,select{width:100%;background:#0e1928;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;outline:none}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--cyan);color:#061820;font-weight:800}.btn.secondary{background:#23364d;color:var(--text);border:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0d1929ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:4}.bottom button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}.bottom button span{font-size:19px}.bottom button.active{color:var(--cyan)}
+footer{text-align:center;color:#71869d;font-size:10px;padding:20px 0 5px}
+@media(min-width:650px){.app{padding-left:24px;padding-right:24px}.stats{grid-template-columns:repeat(4,1fr)}.tabs{max-width:520px}.grid2{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">T</div><div><b>TIPSTER AI</b><small>PRO SCOUTING · V1.0</small></div></div><span class="status">MODO DEMO</span></header>
+<main>
+<h1>Central de inteligência</h1><p class="sub">Futebol · Basquete · Player Props · Gestão de desempenho</p>
+<div class="stats">
+<div class="stat"><span>Oportunidades aprovadas</span><strong id="opps">0</strong><small>Somente após validação</small></div>
+<div class="stat"><span>Previsões registradas</span><strong id="preds">0</strong><small>Histórico local</small></div>
+<div class="stat"><span>Investimento mensal</span><strong>R$ 0</strong><small>Versão inicial gratuita</small></div>
+<div class="stat"><span>Fontes conectadas</span><strong>0</strong><small>Pesquisa manual assistida</small></div>
+</div>
+<nav class="tabs" aria-label="Seções">
+<button class="active" data-tab="radar">Radar</button><button data-tab="football">Futebol</button><button data-tab="nba">NBA</button><button data-tab="history">Histórico</button>
+</nav>
+<section class="section active" id="radar">
+<div class="row"><h2>Radar de oportunidades</h2><span class="tag wait">Aguardando dados validados</span></div>
+<div class="card"><h3>Filtros de scouting</h3><div class="formgrid"><div><label for="sport">Esporte</label><select id="sport"><option>Todos</option><option>Futebol</option><option>Basquete</option></select></div><div><label for="market">Mercado</label><select id="market"><option>Todos</option><option>Over</option><option>Under</option><option>Player Props</option><option>Escanteios</option><option>Resultado</option></select></div></div></div>
+<div class="card empty"><div class="symbol">⌕</div><b>Nenhuma oportunidade aprovada</b><span class="tiny">O radar só exibirá entradas quando houver estatísticas suficientes, linha identificada e preço verificável.</span></div>
+<div class="card"><h3>Motores de análise</h3><div class="league"><span>Football Scout</span><span class="tag">Em desenvolvimento</span></div><div class="league"><span>Basketball Scout</span><span class="tag">Em desenvolvimento</span></div><div class="league"><span>Player Props Scout</span><span class="tag">Em desenvolvimento</span></div><div class="league"><span>Value Engine</span><span class="tag">Em desenvolvimento</span></div></div>
+<div class="notice">Este aplicativo ainda não recebe dados esportivos automaticamente. Não representa recomendações reais de apostas.</div>
+</section>
+<section class="section" id="football">
+<h2>Football Scout</h2><p class="sub">Ranking de equipes, desempenho recente e mercados.</p>
+<div class="card"><h3>Competições monitoradas</h3>
+<div class="league"><span>Brasileirão</span><span class="tag">TOP 5 pendente</span></div>
+<div class="league"><span>Premier League</span><span class="tag">TOP 5 pendente</span></div>
+<div class="league"><span>La Liga</span><span class="tag">TOP 5 pendente</span></div>
+<div class="league"><span>Serie A italiana</span><span class="tag">TOP 5 pendente</span></div>
+<div class="league"><span>Bundesliga</span><span class="tag">TOP 5 pendente</span></div>
+<div class="league"><span>Ligue 1</span><span class="tag">TOP 5 pendente</span></div></div>
+<div class="card"><h3>Indicadores previstos</h3><div class="grid2"><div class="market"><b>xG / xGA</b><small>Produção e concessão</small></div><div class="market"><b>Forma recente</b><small>Últimos 5, 10 e 20</small></div><div class="market"><b>Casa / fora</b><small>Separação de desempenho</small></div><div class="market"><b>Escanteios</b><small>Volume e tendências</small></div><div class="market"><b>Finalizações</b><small>Volume e precisão</small></div><div class="market"><b>Defesa</b><small>Consistência e xGA</small></div></div></div>
+</section>
+<section class="section" id="nba">
+<h2>Basketball Scout</h2><p class="sub">Análise de equipes e consistência individual.</p>
+<div class="card"><h3>Player Props Scouting</h3><div class="grid2"><div class="market"><b>Pontos</b><small>PTS</small></div><div class="market"><b>Rebotes</b><small>REB</small></div><div class="market"><b>Assistências</b><small>AST</small></div><div class="market"><b>PTS + REB</b><small>Combinação</small></div><div class="market"><b>PTS + AST</b><small>Combinação</small></div><div class="market"><b>PRA</b><small>Pontos + rebotes + assistências</small></div></div></div>
+<div class="card"><h3>Critérios de avaliação</h3><div class="league"><span>Últimos 5 / 10 / 15 / 20 jogos</span><span class="tag">Planejado</span></div><div class="league"><span>Minutos e estabilidade da função</span><span class="tag">Planejado</span></div><div class="league"><span>Lesões e rotação</span><span class="tag">Planejado</span></div><div class="league"><span>Adversário e pace</span><span class="tag">Planejado</span></div><div class="league"><span>Hit rate por linha</span><span class="tag">Planejado</span></div></div>
+</section>
+<section class="section" id="history">
+<h2>Histórico e validação</h2><p class="sub">Registro de previsões para auditoria e backtesting.</p>
+<div class="stats"><div class="stat"><span>Registradas</span><strong id="hcount">0</strong></div><div class="stat"><span>Acertos</span><strong id="wins">0</strong></div></div>
+<div class="card"><h3>Registrar previsão de teste</h3><p class="tiny muted">Use somente para registrar uma projeção antes do evento. Não representa uma aposta executada.</p>
+<div class="formgrid"><div><label>Evento</label><input id="event" placeholder="Ex.: Equipe A x Equipe B"></div><div><label>Mercado</label><input id="predmarket" placeholder="Ex.: Over 2,5 gols"></div><div><label>Probabilidade (%)</label><input id="prob" type="number" min="1" max="99" placeholder="62"></div><div><label>Odd observada</label><input id="odd" type="number" min="1.01" step=".01" placeholder="1.80"></div></div>
+<div class="actions"><button class="btn" id="save">Salvar previsão</button><button class="btn secondary" id="export">Exportar CSV</button></div>
+</div>
+<div id="records" class="card"><div class="empty"><b>Nenhuma previsão registrada</b><span class="tiny">Os registros ficarão salvos neste dispositivo.</span></div></div>
+</section>
+</main>
+<footer>TIPSTER AI V1.0 · Protótipo PWA · Dados locais neste dispositivo</footer>
+</div>
+<div class="bottom"><button class="active" data-tab="radar"><span>⌕</span>Radar</button><button data-tab="football"><span>⚽</span>Futebol</button><button data-tab="nba"><span>🏀</span>NBA</button><button data-tab="history"><span>▤</span>Histórico</button></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function load(){try{return JSON.parse(localStorage.getItem('tipster_predictions')||'[]')}catch{return []}}
+function saveAll(a){localStorage.setItem('tipster_predictions',JSON.stringify(a));render()}
+function render(){const a=load();$('#preds').textContent=a.length;$('#hcount').textContent=a.length;$('#wins').textContent=a.filter(x=>x.result==='Acerto').length;$('#records').innerHTML=a.length?a.slice().reverse().map((x,i)=>`<div class="league"><div><b>${esc(x.event)}</b><div class="tiny muted">${esc(x.market)} · ${x.prob}% · odd ${x.odd}</div></div><span class="tag">${esc(x.result||'Pendente')}</span></div>`).join(''):'<div class="empty"><b>Nenhuma previsão registrada</b><span class="tiny">Os registros ficarão salvos neste dispositivo.</span></div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id){$$('.section').forEach(x=>x.classList.toggle('active',x.id===id));$$('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+$('#save').addEventListener('click',()=>{const event=$('#event').value.trim(),market=$('#predmarket').value.trim(),prob=Number($('#prob').value),odd=Number($('#odd').value);if(!event||!market||prob<1||prob>99||odd<=1){alert('Preencha evento, mercado, probabilidade entre 1 e 99 e odd maior que 1.');return}const a=load();a.push({event,market,prob,odd,result:'Pendente',created:new Date().toISOString()});saveAll(a);$('#event').value='';$('#predmarket').value='';$('#prob').value='';$('#odd').value='';go('history')});
+$('#export').addEventListener('click',()=>{const a=load();if(!a.length){alert('Ainda não há previsões para exportar.');return}const rows=[['evento','mercado','probabilidade_pct','odd','resultado','data'],...a.map(x=>[x.event,x.market,x.prob,x.odd,x.result,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='tipster-ai-previsoes.csv';link.click();URL.revokeObjectURL(url)});
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

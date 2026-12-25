@@ -1,0 +1,17 @@
+{
+  "name": "TIPSTER AI",
+  "short_name": "TIPSTER AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "description": "Scouting esportivo de futebol e basquete",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
