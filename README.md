@@ -1,27 +1,16 @@
-# TIPSTER AI — V1.0 Mobile (PWA)
+# TIPSTER AI — V1.1 Mobile (PWA)
 
-Protótipo instalável como aplicativo no Android, sem custo de licença.
+Aplicativo web instalável para scouting de futebol e basquete.
 
-## Conteúdo
-- Interface responsiva para celular.
-- Abas Radar, Futebol, NBA e Histórico.
-- Registro local de previsões de teste.
-- Exportação CSV.
-- Manifest e service worker para experiência PWA/offline.
+## Funcionalidades desta versão
+- Interface responsiva com Radar, Futebol, NBA, Análise e Histórico.
+- Calculadora de futebol baseada em Poisson: probabilidades 1X2, totais e ambas marcam, a partir de médias inseridas pelo usuário.
+- Calculadora de Player Props: média, mediana, desvio padrão, hit rate acima da linha, odd justa empírica e EV estimado a partir dos resultados inseridos.
+- Registro local de previsões e exportação CSV.
+- PWA com manifest e service worker.
 
-## Instalação no Android
-1. Publique os arquivos deste pacote em um endereço HTTPS (por exemplo, GitHub Pages).
-2. Abra o endereço no Chrome do Android.
-3. Toque no menu ⋮ e escolha **Instalar app** ou **Adicionar à tela inicial**.
+## Limitações importantes
+Esta versão não tem coleta automática de dados nem integração com casas de apostas. Os cálculos dependem dos dados e odds inseridos pelo usuário. O modelo Poisson é uma aproximação simples; o hit rate de props não é uma probabilidade calibrada. Lesões, escalações, minutos, ritmo, adversário e demais fatores devem ser avaliados separadamente. Não há execução automática de apostas.
 
-Também pode abrir `index.html` localmente para testar a interface, mas a instalação PWA e o modo offline exigem HTTPS/servidor compatível.
-
-## Limitações honestas da V1
-- Não há coleta automática de dados esportivos.
-- Não há integração com casas de apostas.
-- Não calcula recomendações reais nem executa apostas.
-- Os registros ficam no armazenamento local do navegador/dispositivo e não sincronizam entre aparelhos.
-- A interface apresenta a estrutura do produto enquanto os motores de scouting e conectores de fontes públicas são desenvolvidos.
-
-## Próxima implementação
-Conectar os coletores de fontes públicas, criar base histórica normalizada e desenvolver os motores Football Scout, Basketball Scout e Player Props.
+## Publicação
+Envie os arquivos para a raiz do repositório GitHub Pages, branch `main`, pasta `/(root)`.
